@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.0.2
+
+- Behebt den Windows-Update-Fehler (`0x80073CFB`) beim Aktualisieren des virtuellen Druckers: Das bestehende Druckerpaket wird vor der Neuinstallation sauber entfernt und das Entwicklungszertifikat idempotent ohne Duplikate hinterlegt.
+- Leitet Nutzer unter *Einstellungen → Erkennung* für eigene W-System-API-Schlüssel direkt auf `https://api.wsystem.dev/billing/druckwandel` (0,15 € Pay-as-you-go inkl. Option zum kostenlosen Testschlüssel).
+
 ## 1.0.1
 
 - Korrigiert den maximierten Fensterstart unter Windows: Die Maximierung wird erst nach dem Anlegen und initialen Sizing des nativen Fensters ausgelöst, sodass die gesamte Arbeitsfläche genutzt wird und das Fenster beim Ziehen sauber auf `1320×760` statt `900×600` zurückkehrt.
