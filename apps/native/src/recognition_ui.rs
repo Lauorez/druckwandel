@@ -5,8 +5,7 @@ use druckwandel_native::{
     recognition::{
         RecognitionRegistry, RecognitionRequest, RecognitionResult,
         wsystem::{
-            UsageInfo, WSYSTEM_BILLING_URL, WSYSTEM_DPA_URL, WSYSTEM_FREE_KEY_URL, WSystemClient,
-            WSystemRecognizer,
+            UsageInfo, WSYSTEM_BILLING_URL, WSYSTEM_DPA_URL, WSystemClient, WSystemRecognizer,
         },
     },
     secrets::{ApiKey, OsSecretStore, SecretStore},
@@ -42,7 +41,7 @@ pub fn source_text(request: &RecognitionRequest) -> String {
 }
 
 fn open_allowed_url(url: &str) -> Result<(), String> {
-    if url != WSYSTEM_FREE_KEY_URL && url != WSYSTEM_BILLING_URL && url != WSYSTEM_DPA_URL {
+    if url != WSYSTEM_BILLING_URL && url != WSYSTEM_DPA_URL {
         return Err("Nicht freigegebene URL.".into());
     }
     #[cfg(target_os = "macos")]
@@ -340,14 +339,6 @@ fn wire_wsystem_settings(
         {
             window.set_wsystem_usage_checking(false);
             window.set_wsystem_usage_status(error.to_string().into());
-        }
-    });
-
-    let weak = window.as_weak();
-    window.on_open_wsystem_free_key(move || {
-        let Some(window) = weak.upgrade() else { return };
-        if let Err(error) = open_allowed_url(WSYSTEM_FREE_KEY_URL) {
-            window.set_settings_status(error.into());
         }
     });
 

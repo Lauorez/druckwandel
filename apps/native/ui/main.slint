@@ -899,7 +899,6 @@ export component MainWindow inherits Window {
     callback save-wsystem-key();
     callback delete-wsystem-key();
     callback check-wsystem-usage();
-    callback open-wsystem-free-key();
     callback open-wsystem-billing();
     callback open-wsystem-dpa();
     callback start-recognition(bool);
@@ -1143,13 +1142,12 @@ export component MainWindow inherits Window {
                                             wrap: word-wrap;
                                         }
                                         Text {
-                                            text: "Kosten & Schlüssel: Eigener W-System-API-Schlüssel erforderlich (gespeichert im System-Schlüsselbund, nicht in settings.json). Für Druckwandel-Nutzer gilt Pay-as-you-go (0,15 € je erfolgreicher Rechnung, kein Abo, kein Mindestumsatz, monatliche Abrechnung, fehlgeschlagene Erkennungen kostenlos). Kostenloser Testschlüssel (3 Extraktionen/Monat) über den Empfehlungslink.";
+                                            text: "Kosten & Schlüssel: Eigener W-System-API-Schlüssel erforderlich (gespeichert im System-Schlüsselbund, nicht in settings.json). Über den Druckwandel-Link erhalten Sie Pay-as-you-go (0,15 € je erfolgreicher Rechnung, kein Abo, kein Mindestumsatz, monatliche Abrechnung, fehlgeschlagene Erkennungen kostenlos) sowie optional einen kostenlosen Testschlüssel (3 Extraktionen/Monat).";
                                             wrap: word-wrap;
                                         }
                                         HorizontalBox {
                                             padding: 0px;
-                                            ActionButton { text: "Kostenlosen API-Schlüssel holen"; enabled: !OutputState.busy; clicked => { root.open-wsystem-free-key(); } }
-                                            ActionButton { text: "Pay-as-you-go aktivieren (0,15 €)"; enabled: !OutputState.busy; clicked => { root.open-wsystem-billing(); } }
+                                            ActionButton { text: "W-System-API-Schlüssel holen (0,15 € / Test)"; primary: !root.wsystem-key-saved; enabled: !OutputState.busy; clicked => { root.open-wsystem-billing(); } }
                                             ActionButton { text: "AVV / Datenschutz (DPA) öffnen"; enabled: !OutputState.busy; clicked => { root.open-wsystem-dpa(); } }
                                         }
                                     }
