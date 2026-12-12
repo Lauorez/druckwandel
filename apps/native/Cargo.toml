@@ -13,10 +13,10 @@ dirs = "7"
 dunce = "1.0.5"
 ed25519-dalek = "3"
 flate2 = "1"
-hayro = "=0.9.0"
+hayro = "=0.10.0"
 chrono = { version = "0.4", default-features = false, features = ["std"] }
 keyring = { version = "3", default-features = false, features = ["apple-native", "windows-native"] }
-lopdf = { version = "=0.47.0", default-features = false }
+lopdf = { version = "=0.48.0", default-features = false }
 pdf-extract = "=0.12.1"
 png = "0.18"
 regex = "1"
